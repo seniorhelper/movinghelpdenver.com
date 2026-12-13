@@ -1,6 +1,7 @@
-/* Quote forms -> Lead Net (own lead server). v3, 2026-12-12.
+/* Quote forms -> Lead Net (own lead server). v4, 2026-12-13.
    Spam defense: two honeypots, js_check token, real-interaction check, 3 s minimum,
-   spam-word and link filter, field validation, required consent box, terms confirm dialog.
+   spam-word and link filter (asks the person to edit, never drops a request silently), field validation
+   that moves focus to the field at fault, required consent box, terms confirm dialog.
    The endpoint is assembled at submit time and never appears in markup. No email address in this file.
    Contract: <form data-lead data-who="..."> with name, phone (required), email, from_zip, to_zip,
    home_size, move_date, notes, hidden service, consent checkbox + label .consent-text,
@@ -20,9 +21,13 @@
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } return e; }
 
-  function confirmTerms(who) {
+  function confirmTerms(who, kind) {
     return new Promise(function (resolve) {
-      var lines = [
+      var lines = kind === "listing" ? [
+        "We review your company details and may call, text or email you about how customer requests work.",
+        "Calls or texts may use automated means. Agreeing is not a condition of any purchase.",
+        "Reply STOP to any text to opt out" + (CALL ? ", or call " + CALL + " to have your details deleted." : ".")
+      ] : [
         "A real person reviews your request, then sends it to " + who + ".",
         "We and those movers may call or text you about this move, including by automated means.",
         "You never have to hire anyone. Agreeing is not a condition of any purchase.",
@@ -55,35 +60,45 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll("form[data-lead]"), function (form) {
-    var started = Date.now(), human = false;
+    var started = Date.now(), human = false, busy = false;
     var jc = form.querySelector("input[name=js_check]"); if (jc) { jc.value = "human-js-ok"; }
-    ["pointerdown", "keydown", "touchstart", "input"].forEach(function (ev) { form.addEventListener(ev, function () { human = true; }, { passive: true }); });
+    ["pointerdown", "keydown", "touchstart", "input", "change", "click"].forEach(function (ev) { form.addEventListener(ev, function () { human = true; }, { passive: true }); });
+    form.addEventListener("input", function (e) { if (e.target && e.target.removeAttribute) { e.target.removeAttribute("aria-invalid"); } });
     var msg = form.querySelector(".form-msg");
     var btn = form.querySelector("button[type=submit]");
     var who = form.getAttribute("data-who") || "up to three independent moving companies";
-    function say(text, bad) { msg.textContent = text; msg.className = bad ? "form-msg bad" : "form-msg"; msg.focus(); }
+    function say(text, bad, field) {
+      msg.textContent = text; msg.className = bad ? "form-msg bad" : "form-msg";
+      var f = field && form.elements[field];
+      if (f && f.focus) { f.setAttribute("aria-invalid", "true"); f.focus(); } else { msg.focus(); }
+    }
+    function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
     function g(n) { var f = form.elements[n]; return f && typeof f.value === "string" ? f.value.trim() : ""; }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (busy) { return; }
       if (g("_honey") || g("website_url")) { form.reset(); say("Thanks. We got your request."); return; }
       if (!human || Date.now() - started < 3000) { say("Please take a moment to check your details, then send again.", true); return; }
       var digits = g("phone").replace(/\D+/g, "");
       if (digits.length === 11 && digits.charAt(0) === "1") { digits = digits.slice(1); }
-      if (!g("name") || g("name").length < 2) { say("Please add your name.", true); return; }
-      if (digits.length !== 10 || /^(\d)\1{9}$/.test(digits)) { say("Please enter a 10-digit phone number.", true); return; }
-      if (g("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g("email"))) { say("That email doesn't look right. Fix it or leave it blank.", true); return; }
+      if (!g("name") || g("name").length < 2) { say("Please add your name.", true, "name"); return; }
+      if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(digits) || /^(\d)\1{9}$/.test(digits)) { say("Please enter a 10-digit phone number, area code first.", true, "phone"); return; }
+      if (g("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g("email"))) { say("That email doesn't look right. Fix it or leave it blank.", true, "email"); return; }
       var zips = ["from_zip", "to_zip"];
-      for (var z = 0; z < zips.length; z++) { if (g(zips[z]) && !/^\d{5}$/.test(g(zips[z]))) { say("ZIP codes need five digits.", true); return; } }
-      if (spammy(g("name")) || spammy(g("notes"))) { form.reset(); say("Thanks. We got your request."); return; }
+      for (var z = 0; z < zips.length; z++) { if (g(zips[z]) && !/^\d{5}$/.test(g(zips[z]))) { say("ZIP codes need five digits.", true, zips[z]); return; } }
+      if (g("move_date") && /^\d{4}-\d{2}-\d{2}$/.test(g("move_date")) && g("move_date") < today()) { say("That move date has already passed. Pick a later date or leave it blank.", true, "move_date"); return; }
+      var flagged = spammy(g("name")) ? "name" : (spammy(g("notes")) ? "notes" : "");
+      if (flagged) { say("Please take web links and promotional wording out of your " + flagged + ", keep it in plain English, then send again.", true, flagged); return; }
       var consent = form.querySelector("input[name=consent]");
-      if (!consent || !consent.checked) { say("Please tick the consent box so we can pass on your request.", true); return; }
-      confirmTerms(who).then(function (ok) {
-        if (!ok) { say("Not sent. Nothing was shared.", true); return; }
+      if (!consent || !consent.checked) { say(form.getAttribute("data-kind") === "listing" ? "Please tick the consent box so we can contact you." : "Please tick the consent box so we can pass on your request.", true, "consent"); return; }
+      busy = true;
+      confirmTerms(who, form.getAttribute("data-kind")).then(function (ok) {
+        if (!ok) { busy = false; say("Not sent. Nothing was shared.", true); return; }
         var host = location.hostname.replace(/^www\./, "");
         var ctext = form.querySelector(".consent-text");
         var fd = new FormData();
-        ["name", "email", "from_zip", "to_zip", "home_size", "move_date", "service", "crew_need", "origin_state", "move_type"].forEach(function (n) { if (g(n)) { fd.append(n, g(n).slice(0, 120)); } });
+        ["name", "email", "from_zip", "to_zip", "home_size", "move_date", "service", "crew_need", "origin_state", "move_type", "company", "permit_no", "service_area"].forEach(function (n) { if (g(n)) { fd.append(n, g(n).slice(0, 120)); } });
         fd.append("phone", digits);
         fd.append("notes", g("notes").slice(0, 600));
         fd.append("consent", "yes");
@@ -110,7 +125,7 @@
             if (box) { box.hidden = false; box.focus(); }
           })
           .catch(function () {
-            btn.disabled = false; btn.textContent = btn.getAttribute("data-label");
+            busy = false; btn.disabled = false; btn.textContent = btn.getAttribute("data-label");
             say("Sorry, that didn't go through." + (CALL ? " Please call " + CALL + " so your request isn't lost." : " Please try again."), true);
           });
       });
