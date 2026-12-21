@@ -166,5 +166,8 @@
       if (q.elements.name) { setTimeout(function () { q.elements.name.focus({ preventScroll: true }); }, 350); }
     });
   }
+  // Hand-off from the truck size picker: /how-many-movers-do-i-need/?home=h23#crew-calculator
+  var pre = /[?&]home=([a-z0-9]+)/.exec(location.search);
+  if (pre && HOMES[pre[1]] && form.elements.home) { form.elements.home.value = pre[1]; }
   render();
 })();

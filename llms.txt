@@ -4,6 +4,16 @@
 
 Dollyday is operated by Eye To Ad Media, Denver, Colorado. Phone 1-800-481-8638.
 
+## Key facts (as of December 2026)
+
+- Denver labor-only moving help: median $136.45 an hour for two movers, minimum two movers for two hours; average labor-only job about 2.6 hours and $457.65 (HireAHelper, The Cost of Moving in Denver, updated December 7, 2026: https://www.hireahelper.com/advice/the-cost-of-moving-in-denver/).
+- Denver full-service movers: median $169.31 an hour for two movers with a truck (same HireAHelper source).
+- Crew planning: items over about 400 lb call for at least three movers, often four (Angi crew size guide); stairs add 30 to 60 minutes per flight at each end (HireAHelper Movers Academy job-time guide).
+- U-Haul truck capacities: cargo van 245 cu ft; 10 ft 402 cu ft (studio to 1 bedroom); 15 ft 764 cu ft (1-bedroom home or 2-bedroom apartment); 20 ft 1,016 cu ft (2-bedroom home or 3-bedroom apartment); 26 ft 1,682 cu ft (3 to 4 bedroom home) (https://www.uhaul.com/Truck-Rentals/Moving-Truck-Sizes/).
+- Denver meter bagging: requests can take up to 72 hours to process; the city asks for at least a week's notice; meters are free on Sundays and city holidays (https://denvergov.org/Vehicles-Parking/Parking/Street-Parking).
+- Colorado household goods movers: written estimate at least 24 hours before the move; final charge capped at 110 percent of the estimate unless both sides sign an amendment (4 CCR 723-6-6608).
+- Colorado traction law: in effect September 1 to May 31 on the I-70 mountain corridor between Dotsero and Morrison; at least 3/16 inch tire tread (CDOT).
+
 ## Pages
 
 - [Home](https://movinghelpdenver.com/): Got the truck, container or storage unit? Dollyday matches Denver movers-on-a-budget with hourly crews for loading, unloading, packing and heavy lifting. Free.
@@ -20,6 +30,8 @@ Dollyday is operated by Eye To Ad Media, Denver, Colorado. Phone 1-800-481-8638.
 - [Areas](https://movinghelpdenver.com/moving-help-areas/): Where Dollyday matches moving-help crews: Denver neighborhoods, Aurora, Lakewood, Arvada, Thornton, Littleton, Castle Rock and more, with a local tip for each.
 - [Packing help](https://movinghelpdenver.com/packing-help/): Hire hourly packers in Denver for kitchens, closets and fragile pieces, or unpacking after the move. What it covers, materials to buy and how to plan the hours.
 - [Container loading](https://movinghelpdenver.com/pod-and-container-loading/): Hourly crews to load or unload a portable moving container in Denver: weight balance, tie-downs, tight packing and placement tips, plus the city permit pointer.
+- [Moving help options](https://movinghelpdenver.com/moving-help-options-denver/): Labor-only crew, app or marketplace helper, labor booked with a truck rental, or a full-service mover: a side-by-side for Denver with HireAHelper's December 2026 rates and Colorado's written-estimate rule.
+- [Truck size picker](https://movinghelpdenver.com/moving-truck-size-picker/): Moving truck size calculator: home size plus measured storage units and piles against U-Haul's published truck capacities (cargo van 245 to 26 ft 1,682 cu ft), with Denver meter-bagging notes and a hand-off to the crew calculator.
 - [Privacy Policy](https://movinghelpdenver.com/privacy/): How Dollyday collects, uses and protects the details you send with a moving request, and how to have them deleted.
 - [Truck rental](https://movinghelpdenver.com/rent-a-truck-in-denver/): Renting a moving truck in Denver: picking a size, booking, pickup checks, driving I-25 and I-70, winter traction rules and where the truck can park on moving day.
 - [Stairs and altitude](https://movinghelpdenver.com/stairs-and-altitude/): Walk-ups, a mile of elevation, dry air and summer heat make Denver moves harder. How to pace, hydrate and plan stair carries, and how stairs change time and price.

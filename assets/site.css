@@ -202,3 +202,10 @@ body.v-bold .hero .btn.ghost{border-color:var(--on-p);color:var(--on-p)}
 .code-box textarea{width:100%;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:calc(var(--r) * .6);padding:10px;resize:vertical}
 .code-box .copy-btn{margin-top:10px}
 
+
+/* Round 2: freshness line and source list (cost, rule and deadline pages) */
+.reviewed{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.86rem;color:var(--mute);margin:0 0 18px;padding:8px 12px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r)}
+.reviewed span{font-weight:700;color:var(--ink)}
+.reviewed a{font-weight:700}
+.src-list{font-size:.92rem;padding-left:1.2em}
+.src-list li{margin:0 0 6px;overflow-wrap:anywhere}
