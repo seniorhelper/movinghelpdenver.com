@@ -1,0 +1,22 @@
+/* Round 3 tools (box calculator, DIY cost calculator). Builds on r2-tools.css. */
+.r3-err{background:#fff;border:2px solid #b42318;border-radius:12px;padding:10px 12px;color:#8a1a11;font-weight:700;margin:0 0 12px}
+.r2-in [aria-invalid=true]{border-color:#b42318}
+.bx-list{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:.93rem}
+.bx-list th,.bx-list td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;color:var(--ink)}
+.bx-list thead th{font-size:.78rem;color:var(--mute);background:none}
+.bx-list tbody th{font-weight:700;background:none}
+.bx-list small{display:block;font-weight:500;color:var(--mute);font-size:.8rem}
+.bx-list td:nth-child(2){font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bx-have{width:3.4em}
+.bx-have::before{content:"";display:block;width:20px;height:20px;border:2px solid var(--mute);border-radius:5px}
+.r3-links{margin:10px 0 0;font-size:.92rem}
+#diy-cost-calculator .bw-bars li{grid-template-columns:minmax(0,1fr) 6.4em}
+.bw-line input:not([type=radio]){text-align:right}
+.r3-seg{margin:6px 0 10px}
+.r3-seg legend,.r3-seg .r2-lab{font-size:.92rem}
+.r2-actions .btn:disabled{opacity:.5;cursor:not-allowed}
+@media print{
+ .r2-out .r2-fine,.r3-links{display:none}
+ #box-calculator .r2-in{display:none}
+ #diy-cost-calculator .r2-bars .fl{border-bottom:18px solid #777}
+}
