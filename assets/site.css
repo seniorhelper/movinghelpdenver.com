@@ -131,7 +131,7 @@ a.card:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px rgba(0,0,0,
 .band{background:var(--p);color:var(--on-p);margin-top:30px}
 .band .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:30px 0}
 .band h2{color:var(--on-p);margin:0;font-size:1.5rem}
-.band p{margin:4px 0 0;opacity:.9}
+.band p{margin:4px 0 0;color:#fff}
 .band .btn.go{background:var(--bg);color:var(--ink)}
 /* footer */
 .foot{background:var(--foot-bg,#fff);border-top:1px solid var(--line);padding:36px 0 10px;font-size:.92rem}
